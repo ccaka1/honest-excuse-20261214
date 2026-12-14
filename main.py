@@ -47,6 +47,7 @@ def check_gate(text: str) -> None:
     assert 1 <= len(text) <= MAX_CHARS, f"line is {len(text)} characters"
     assert body.strip(), "line is blank"
     assert body == body.strip(), "line must not pad with whitespace"
+    assert "  " not in body, "line must not contain double spaces"
     assert "\n" not in body, "excuse must be exactly one line"
     # Plain ASCII keeps the byte count the judge sees predictable:
     # one character is one byte, so the Size column the judge's
